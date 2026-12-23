@@ -52,7 +52,9 @@
           <p>公開日　<time datetime="2026-12-23">2026年12月23日</time>　<a href="release-notes.html#v1-0-0">更新内容を見る</a></p>
           <p>2コア以上のx64 CPU、4GB以上のメモリ、1366×768以上の画面が必要です。空き容量は1GB以上に加え、DB・画像・添付ファイル・バックアップの保存分を確保してください。</p>
           <p>GitHub の EXE と BOOTH の ZIP のどちらかを選んでください。インストーラーは同じです。1.0.0 は未署名です。実行前に<a href="#security-heading">配布元と SHA-256 を確認</a>してください。</p>
-          <p><strong>0.9.0 から更新する方へ</strong>　更新前に「設定」→「データ」→「バックアップを保存」でアプリ本体とデータの両方のフォルダーの外に別名で保存し、アプリを終了してください。更新済みのデータベースを旧版で開かないでください。 <a href="manual.html#update">更新手順</a>・<a href="data-requests.html">旧アカウントの扱い</a></p>
+          <p><strong>ベータ版から更新する方へ</strong>　公開ベータ版（0.9.x）のサポートは2026年12月23日に終了しました。正式版（1.0.x）の最新版をご利用ください。</p>
+          <p>更新前に「設定」→「データ」→「バックアップを保存」でアプリ本体とデータの両方のフォルダーの外に別名で保存し、アプリを終了してください。更新済みのデータベースを旧版で開かないでください。</p>
+          <p><a href="manual.html#update">バックアップと更新手順</a>・<a href="data-requests.html#account">旧アカウントの申請手順</a></p>
           <p>旧版が破損している場合やインストール先とデータ保存先が重なる場合は、更新・削除を中断し、<a href="manual.html#install-recovery">データの退避と問い合わせの手順</a>をご確認ください。旧版で作ったものも含め、バックアップは第三者に渡さないでください。</p>
         </div>
 
@@ -99,7 +101,7 @@
         </div>
 
         <details class="card">
-          <summary>過去の配布物　0.9.0 公開ベータ</summary>
+          <summary>過去の配布物　0.9.0 公開ベータ（サポート終了）</summary>
           <p>公開日 2026年8月7日（8月8日修正版）。通常は正式版をお使いください。旧版で更新後のデータを開かないでください。</p>
           <dl class="release-metadata">
             <div>
@@ -139,7 +141,7 @@
 Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64\Y-sRoute-Setup-1.0.0-x64.exe"</code></pre>
           <ol start="3">
             <li>
-              表示されたハッシュが、このページの該当バージョンに掲載されたSHA-256と完全に一致することを確認します。
+              表示されたハッシュと、同じバージョン・ファイル名のSHA-256を照合します。64桁すべてが一致することを確認してください。英字の大文字・小文字は区別しません。
             </li>
             <li>
               一致しない場合や確認できない場合は、ファイルを実行せず削除して<a
@@ -182,7 +184,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64\Y-sRoute-Setup-1.0.0-
         <div class="screenshot-grid">
           <figure>
             <img
-              src="assets/manual/1.0.0/quick-start-main.png"
+              src="assets/manual/1.0.0/quick-start-main.png" width="1584" height="961"
               alt="Y'sRouteのゲーム選択画面"
               loading="lazy"
             />
@@ -190,7 +192,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64\Y-sRoute-Setup-1.0.0-
           </figure>
           <figure>
             <img
-              src="assets/manual/1.0.0/todo-full.png"
+              src="assets/manual/1.0.0/todo-full.png" width="1584" height="961"
               alt="Y'sRouteのTodo管理画面"
               loading="lazy"
             />
@@ -198,7 +200,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64\Y-sRoute-Setup-1.0.0-
           </figure>
           <figure>
             <img
-              src="assets/manual/1.0.0/quick-start-chart.png"
+              src="assets/manual/1.0.0/quick-start-chart.png" width="1584" height="961"
               alt="Y'sRouteのチャート実行画面"
               loading="lazy"
             />
