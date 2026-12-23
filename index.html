@@ -19,7 +19,7 @@
       </p>
       <ul class="hero-facts" aria-label="製品情報">
         <li>無料・広告なし・課金なし</li>
-        <li>Windows 11 Home / Pro 24H2以降</li>
+        <li>サポート期間内の Windows 11 Home / Pro 24H2以降</li>
         <li>x64・日本語</li>
       </ul>
       <div class="hero-actions" aria-label="主要リンク">
@@ -44,175 +44,99 @@
             <p class="eyebrow">Official downloads</p>
             <h2 id="download-heading">正規配布元とダウンロード</h2>
           </div>
-          <span class="status-chip beta">公開ベータ配布中</span>
+          <span class="status-chip">正式版 1.0.0</span>
         </div>
 
         <div class="card notice">
-          <h3>Version 0.9.0 公開ベータを配布中です</h3>
-          <p>
-            GitHub ReleasesとBOOTHを正規配布先として公開しています。参加登録なしでダウンロードできます。第三者サイトや非公式リンクから取得しないでください。
-          </p>
+          <h3>Y'sRoute 1.0.0　正式版（stable）</h3>
+          <p>公開日　<time datetime="2026-12-23">2026年12月23日</time>　<a href="release-notes.html#v1-0-0">更新内容を見る</a></p>
+          <p>2コア以上のx64 CPU、4GB以上のメモリ、1366×768以上の画面が必要です。空き容量は1GB以上に加え、DB・画像・添付ファイル・バックアップの保存分を確保してください。</p>
+          <p>GitHub の EXE と BOOTH の ZIP のどちらかを選んでください。インストーラーは同じです。1.0.0 は未署名です。実行前に<a href="#security-heading">配布元と SHA-256 を確認</a>してください。</p>
+          <p><strong>0.9.0 から更新する方へ</strong>　更新前に「設定」→「データ」→「バックアップを保存」でアプリ本体とデータの両方のフォルダーの外に別名で保存し、アプリを終了してください。更新済みのデータベースを旧版で開かないでください。 <a href="manual.html#update">更新手順</a>・<a href="data-requests.html">旧アカウントの扱い</a></p>
+          <p>旧版が破損している場合やインストール先とデータ保存先が重なる場合は、更新・削除を中断し、<a href="manual.html#install-recovery">データの退避と問い合わせの手順</a>をご確認ください。旧版で作ったものも含め、バックアップは第三者に渡さないでください。</p>
         </div>
 
-        <div class="distribution-grid">
-          <article class="card distribution-card">
-            <p class="card-kicker">Primary</p>
-            <h3>GitHub Releases</h3>
-            <p>
-              バージョン固定HTTPS
-              URLでインストーラーとハッシュ情報を公開します。一度公開した過去版は差し替えません。
-            </p>
-            <a
-              class="support-action"
-              href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v0.9.0-r2/Y-sRoute-Setup-0.9.0-x64.exe"
-              >GitHub版をダウンロード</a
-            >
-          </article>
-          <article class="card distribution-card">
-            <p class="card-kicker">Mirror</p>
-            <h3>BOOTH</h3>
-            <p>
-              <code>ys-apps.booth.pm</code>
-              で無料配布する商品を準備中です。BOOTHでは、GitHub版と同一のインストーラーをZIPに格納して配布します。
-            </p>
-            <a
-              class="support-action"
-              href="https://ys-apps.booth.pm/items/8673729"
-              >BOOTH商品ページ</a
-            >
-          </article>
-        </div>
-
-        <p class="muted store-note">
-          Microsoft Storeでの配布予定はありません。GitHub
-          Releasesまたは、このページから案内するBOOTHのみを正規配布先として扱います。
-        </p>
-
-        <div class="release-grid" aria-label="バージョン別配布状況">
-          <article class="card release-card">
-            <div class="release-card-heading">
-              <div>
-                <p class="card-kicker">Latest stable</p>
-                <h3>最新版（正式版）</h3>
-              </div>
-              <span class="status-chip muted-chip">未公開</span>
-            </div>
-            <dl class="release-metadata">
-              <div>
-                <dt>バージョン</dt>
-                <dd>未公開</dd>
-              </div>
-              <div>
-                <dt>公開日</dt>
-                <dd>未定</dd>
-              </div>
-              <div>
-                <dt>SHA-256</dt>
-                <dd>配布物生成後に掲載</dd>
-              </div>
-            </dl>
-          </article>
-
+        <div class="release-grid" aria-label="1.0.0 の配布ファイル">
           <article class="card release-card featured-release">
-            <div class="release-card-heading">
-              <div>
-                <p class="card-kicker">Public beta</p>
-                <h3>0.9.x 公開ベータ</h3>
-              </div>
-              <span class="status-chip beta">公開ベータ</span>
-            </div>
-            <p>
-              参加登録や招待は不要で、公開後は誰でも無料でダウンロードできます。正式版前のため、不具合や仕様変更が含まれる可能性があります。
-            </p>
+            <p class="card-kicker">Windows x64</p>
+            <h3>GitHub 版</h3>
             <dl class="release-metadata">
-              <div>
-                <dt>バージョン</dt>
-                <dd>0.9.0</dd>
-              </div>
-              <div>
-                <dt>公開日</dt>
-                <dd>2026-08-07（配布物更新: 2026-08-08）</dd>
-              </div>
-              <div>
-                <dt>SHA-256</dt>
-                <dd>
-                  <code
-                    >e33112ec2d963b570d0e223ff6ecf4044bdd014cafd23b6243fbb9a10aae9d68</code
-                  >
-                </dd>
-              </div>
-              <div>
-                <dt>ファイルサイズ</dt>
-                <dd>112,658,793 bytes</dd>
-              </div>
-              <div>
-                <dt>BOOTH配布ZIP</dt>
-                <dd>
-                  <code>Y-sRoute-Setup-0.9.0-x64.zip</code><br />
-                  112,670,227 bytes<br />
-                  SHA-256:
-                  <code
-                    >047da04457a8f8d2421b1d78aa1222fd8040714331ee5debc9811e53138c66fa</code
-                  >
-                </dd>
-              </div>
-              <div>
-                <dt>公開後の固定URL</dt>
-                <dd>
-                  <code
-                    >https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v0.9.0-r2/Y-sRoute-Setup-0.9.0-x64.exe</code
-                  >
-                </dd>
-              </div>
+              <div><dt>ファイル名</dt><dd><code>Y-sRoute-Setup-1.0.0-x64.exe</code></dd></div>
+              <div><dt>サイズ</dt><dd>127,611,360 bytes</dd></div>
+              <div><dt>SHA-256</dt><dd><code>c066cd26b58342f8f9eecb5e18d30f30da058123147554b3b7327404b21bd523</code></dd></div>
             </dl>
-            <div class="card warning">
-              <h4>対応環境について</h4>
-              <p>Windows 11 24H2（build 26100）で検証済みです。Windows 11 25H2は公開時点で未検証です。</p>
-            </div>
-            <div class="inline-links">
-              <a href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v0.9.0-r2/Y-sRoute-Setup-0.9.0-x64.exe">GitHub版をダウンロード</a>
-              <a href="known-issues.html">既知の問題を確認</a>
-              <a href="support.html">問い合わせ先を確認</a>
-              <a href="release-notes.html#v0-9-0">更新内容を確認</a>
-            </div>
+            <a class="support-action" href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v1.0.0/Y-sRoute-Setup-1.0.0-x64.exe">EXE をダウンロード</a>
+            <p><a href="https://github.com/ys-apps/Y-sRoute-Releases/releases/tag/v1.0.0">GitHub Release</a> から照合用の <a href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v1.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a> と <a href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v1.0.0/release-manifest.json">配布情報</a>も取得できます。</p>
           </article>
-
           <article class="card release-card">
-            <div class="release-card-heading">
-              <div>
-                <p class="card-kicker">Archive</p>
-                <h3>過去バージョン</h3>
-              </div>
-              <span class="status-chip muted-chip">現在なし</span>
-            </div>
-            <p>
-              公開後は、版ごとの固定URL、公開日、SHA-256を一覧化します。過去版はサポート対象外となる場合があるため、通常は最新のサポート対象版を利用してください。
-            </p>
+            <p class="card-kicker">Windows x64</p>
+            <h3>BOOTH 版</h3>
+            <dl class="release-metadata">
+              <div><dt>ファイル名</dt><dd><code>Y-sRoute-Setup-1.0.0-x64.zip</code></dd></div>
+              <div><dt>サイズ</dt><dd>127,650,102 bytes</dd></div>
+              <div><dt>SHA-256</dt><dd><code>9cc34e5acb9f938e373d13625a1e7bb324a1011740e37bcc30328891ee5cdd5b</code></dd></div>
+            </dl>
+            <a class="support-action" href="https://ys-apps.booth.pm/items/8673729">BOOTH 商品ページ</a>
+            <p>無料版と300円の支援版は同じ ZIP です。ZIP の照合後に展開し、中の EXE もGitHub 版と照合してください。</p>
+          </article>
+          <article class="card release-card">
+            <p class="card-kicker">Optional</p>
+            <h3>Stream Deck</h3>
+            <dl class="release-metadata">
+              <div><dt>ファイル名</dt><dd><code>Y-sRoute-StreamDeck-1.0.0.zip</code></dd></div>
+              <div><dt>サイズ</dt><dd>34,711 bytes</dd></div>
+              <div><dt>SHA-256</dt><dd><code>0fe4ee30e787e6062db1cfa746bcfe56c634be8071be376ff75ef569c472383e</code></dd></div>
+            </dl>
+            <a class="support-action" href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v1.0.0/Y-sRoute-StreamDeck-1.0.0.zip">追加 ZIP をダウンロード</a>
+            <p>8操作のプリセットです。本体と BOOTH 版にも同梱しています。<a href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v1.0.0/Y-sRoute-StreamDeck-1.0.0.zip.sha256">照合ファイル</a>・<a href="manual.html#stream-deck">導入手順</a></p>
           </article>
         </div>
+
+        <div class="card warning">
+          <h3>1.0.0 の動作確認範囲</h3>
+          <p>Windows 11 Pro 24H2（ビルド26100）で、インストーラーから取り出したアプリを隔離して起動し、テストデータで旧版からの移行とバックアップの復元を確認しました。</p>
+          <p>サポート対象の Windows 11 でインストーラーを使った新規導入・上書き更新・復元・主要機能・オフライン動作・アンインストールは未検証です。Stream Deck 実機での操作も未検証です。 <a href="known-issues.html">既知の問題を見る</a></p>
+        </div>
+
+        <details class="card">
+          <summary>過去の配布物　0.9.0 公開ベータ</summary>
+          <p>公開日 2026年8月7日（8月8日修正版）。通常は正式版をお使いください。旧版で更新後のデータを開かないでください。</p>
+          <dl class="release-metadata">
+            <div>
+              <dt><a href="https://github.com/ys-apps/Y-sRoute-Releases/releases/download/v0.9.0-r2/Y-sRoute-Setup-0.9.0-x64.exe">旧版 EXE</a>（112,658,793 bytes）の SHA-256</dt>
+              <dd><code>e33112ec2d963b570d0e223ff6ecf4044bdd014cafd23b6243fbb9a10aae9d68</code></dd>
+            </div>
+            <div>
+              <dt>当時の BOOTH 版 ZIP（112,670,227 bytes）の SHA-256</dt>
+              <dd><code>047da04457a8f8d2421b1d78aa1222fd8040714331ee5debc9811e53138c66fa</code></dd>
+            </div>
+          </dl>
+          <a href="release-notes.html#v0-9-0">旧版の更新履歴</a>
+        </details>
+        <p class="muted store-note">正規配布先は GitHub Releases と BOOTH です。Microsoft Store では配布していません。</p>
       </section>
 
       <section aria-labelledby="security-heading">
         <h2 id="security-heading">安全にインストールするために</h2>
         <div class="card warning">
-          <h3>GitHub版・BOOTH版はコード署名なしです</h3>
+          <h3>未署名の配布ファイルとSHA-256の確認</h3>
           <p>
-            Windows
-            SmartScreenや「不明な発行元」の警告が表示される可能性があります。配布元URLとSHA-256が一致すると確認できた場合だけ実行してください。
+            1.0.0 は未署名です。Windows で「不明な発行元」や SmartScreen の警告が表示されたり、実行が制限されたりする場合があります。公式の配布元と SHA-256 を確認できないファイルは実行しないでください。
           </p>
           <ol>
             <li>
               このページに掲載された正規リンクからGitHub版EXEまたはBOOTH版ZIPを保存します。
             </li>
-            <li>PowerShellで次のコマンドを実行します。</li>
+            <li>保存したフォルダーで PowerShell を開き、GitHub 版は次のコマンドで照合します。</li>
           </ol>
-          <pre><code>Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64.exe"</code></pre>
+          <pre><code>Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64.exe"</code></pre>
           <p>
             BOOTH版は、まずZIP自身のSHA-256を確認して展開し、続けてZIP内のEXEも同じ方法で確認してください。
           </p>
-          <pre><code>Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64.zip"
-Expand-Archive ".\Y-sRoute-Setup-{version}-x64.zip" -DestinationPath ".\Y-sRoute-Setup-{version}-x64"
-Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64\Y-sRoute-Setup-{version}-x64.exe"</code></pre>
+          <pre><code>Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64.zip"</code></pre>
+          <p>ZIP の値が一致したら、次のコマンドで展開して EXE を照合します。</p>
+          <pre><code>Expand-Archive ".\Y-sRoute-Setup-1.0.0-x64.zip" -DestinationPath ".\Y-sRoute-Setup-1.0.0-x64"
+Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-1.0.0-x64\Y-sRoute-Setup-1.0.0-x64.exe"</code></pre>
           <ol start="3">
             <li>
               表示されたハッシュが、このページの該当バージョンに掲載されたSHA-256と完全に一致することを確認します。
@@ -258,7 +182,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64\Y-sRoute-Setup-{v
         <div class="screenshot-grid">
           <figure>
             <img
-              src="assets/manual/quick-start-main.png"
+              src="assets/manual/1.0.0/quick-start-main.png"
               alt="Y'sRouteのゲーム選択画面"
               loading="lazy"
             />
@@ -266,7 +190,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64\Y-sRoute-Setup-{v
           </figure>
           <figure>
             <img
-              src="assets/manual/quick-start-todo.png"
+              src="assets/manual/1.0.0/todo-full.png"
               alt="Y'sRouteのTodo管理画面"
               loading="lazy"
             />
@@ -274,7 +198,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64\Y-sRoute-Setup-{v
           </figure>
           <figure>
             <img
-              src="assets/manual/quick-start-chart.png"
+              src="assets/manual/1.0.0/quick-start-chart.png"
               alt="Y'sRouteのチャート実行画面"
               loading="lazy"
             />
@@ -307,7 +231,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64\Y-sRoute-Setup-{v
           >
           <a href="support.html"
             ><strong>問い合わせ</strong
-            ><span>不具合報告、要望、その他の問い合わせ</span></a
+            ><span>不具合報告、要望、アカウントに関する申請など</span></a
           >
         </div>
       </section>
@@ -327,7 +251,7 @@ Get-FileHash -Algorithm SHA256 ".\Y-sRoute-Setup-{version}-x64\Y-sRoute-Setup-{v
     </main>
     <footer>
       <p>公開主体: Y's</p>
-      <p>最終更新: 2026-08-08</p>
+      <p>最終更新: 2026-12-23</p>
     </footer>
   </body>
 </html>

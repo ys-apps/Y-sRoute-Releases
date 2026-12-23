@@ -502,3 +502,8 @@ kbd {
     font-size: 0.7rem;
   }
 }
+
+.rt-manual-shot { margin: 1.5rem 0; }
+.rt-manual-shot img { display: block; width: 100%; height: auto; border-radius: 8px; cursor: zoom-in; }
+.rt-manual-shot figcaption { margin-top: .6rem; line-height: 1.75; }
+.rt-manual-shot figcaption a { white-space: nowrap; }

@@ -21,57 +21,51 @@
       <section class="card toc">
         <h2>目次</h2>
         <ol>
-          <li><a href="#install">インストール・ログイン</a></li>
+          <li><a href="#install">インストール</a></li>
           <li><a href="#navigation">共通画面とゲーム</a></li>
           <li><a href="#todo">Todo</a></li>
           <li><a href="#chart">チャート</a></li>
-          <li><a href="#database">ゲームDB</a></li>
+          <li><a href="#database">ゲームDB</a>・<a href="#database-backup">個別ZIPとCSV</a></li>
           <li><a href="#database-link">ゲームDBをTodo／チャートへ紐づける</a></li>
           <li><a href="#shortcut">ショートカット</a></li>
-          <li><a href="#settings">設定・OBS・データ</a></li>
+          <li><a href="#settings">設定・OBS・データ</a>・<a href="#settings-data">全体バックアップ</a>・<a href="#backup-recovery">復旧手順</a></li>
           <li><a href="#update">更新・アンインストール</a></li>
         </ol>
       </section>
 
       <section id="install">
-        <h2>1. インストール・初回起動・ログイン</h2>
+        <h2>1. インストール・初回起動</h2>
+        <p>Microsoft のサポート期間内の Windows 11 Home / Pro（24H2以降、x64）が対象です。2コア以上のx64 CPU、4GB以上のメモリ、1366×768以上の画面が必要です。空き容量は1GB以上に加え、DB・画像・添付ファイル・バックアップの保存分を確保してください。</p>
+        <p>1.0.0 の実導入は未検証です。<a href="known-issues.html">動作確認の範囲</a>を確認し、旧版をお使いの方は先に<a href="#update">更新手順</a>に従ってバックアップを保存してください。</p>
         <ol>
-          <li>公式案内ページで版、公開日、SHA-256を確認し、インストーラーを取得します。</li>
-          <li><code>Get-FileHash &lt;ファイルパス&gt; -Algorithm SHA256</code>で公開値と一致することを確認します。</li>
-          <li>インストーラーを起動し、通常は利用者単位でインストールします。</li>
+          <li><a href="index.html#download">公式案内ページ</a>で版、公開日、SHA-256を確認し、インストーラーを取得します。</li>
+          <li><code>Get-FileHash &lt;ファイルパス&gt; -Algorithm SHA256</code>で公開値と一致することを確認します。BOOTH 版は ZIP の照合後に展開し、中の EXE も照合します。<a href="index.html#security-heading">コマンド例を見る</a></li>
+          <li>1.0.0 は未署名です。Windows で「不明な発行元」や SmartScreen の警告が表示されたり、実行が制限されたりする場合があります。公式の配布元と SHA-256 を確認できないファイルは実行しないでください。 インストーラーを起動し、通常は利用者単位でインストールします。インストール先は既定の場所をおすすめします。<code>%LOCALAPPDATA%</code> やデータ保存先の <code>%LOCALAPPDATA%\Y-sRoute</code> を指定しないでください。</li>
           <li>Y'sRouteを起動します。初回起動時にローカルDBが自動作成されます。</li>
         </ol>
-        <p>ログインしなくても主要機能を利用できます。ログインする場合は左下の人型アイコンから<code>Googleでログイン</code>を選びます。</p>
+        <p>1.0.0 ではログインとクラウド連携を休止します。ゲーム、Todo、チャート、ゲームDBはこのPCで利用できます。以前のアカウントやクラウドデータは更新時に削除されません。ログアウトを希望する場合は更新前に行ってください。旧アカウントの開示・訂正・利用停止・削除は、更新の前後を問わず<a href="data-requests.html#account">フォームから申請</a>してください。削除処理は現在保留中です。</p>
       </section>
 
       <section id="navigation">
         <h2>2. 共通画面とゲーム</h2>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-game-todo">
-            <img src="assets/manual/quick-start-todo.png" alt="ゲームとTodo画面の操作位置" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="89" y1="3" x2="92" y2="6" />
-              <line x1="82" y1="8" x2="89" y2="12" />
-              <line x1="24" y1="13" x2="24" y2="18" />
-              <line x1="87" y1="23" x2="94" y2="26" />
-              <line x1="52" y1="27" x2="52" y2="38.5" />
-            </svg>
-            <span class="callout-marker" style="left: 89%; top: 3%">1</span>
-            <span class="callout-marker" style="left: 82%; top: 8%">2</span>
-            <span class="callout-marker" style="left: 24%; top: 13%">3</span>
-            <span class="callout-marker" style="left: 87%; top: 23%">4</span>
-            <span class="callout-marker" style="left: 52%; top: 27%">5</span>
-          </div>
-          <figcaption>番号は下の表と対応します。<a href="assets/manual/quick-start-todo.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot"><a href="assets/manual/1.0.0/quick-start-main.png"><img src="assets/manual/1.0.0/quick-start-main.png" alt="1.0.0 のゲーム選択画面。左上のゲーム追加と左下の設定" style="max-width:100%;height:auto" /></a><figcaption>初回は「ゲーム追加」から始めます。左下の歯車で設定を開けます。</figcaption></figure>
+        <p>画面例は Windows 版 1.0.0 で撮影しました。画像を押すと拡大できます。</p>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/game-add.png"><img src="assets/manual/1.0.0/game-add.png" alt="ゲーム名とプラットフォームを入力して「追加」を押します。" loading="lazy" /></a>
+          <figcaption>ゲーム名とプラットフォームを入力して「追加」を押します。 <a href="assets/manual/1.0.0/game-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/quick-start-todo.png"><img src="assets/manual/1.0.0/quick-start-todo.png" alt="左の一覧でTodoを選ぶと、右側に「概要」と「実行」が表示されます。" loading="lazy" /></a>
+          <figcaption>左の一覧でTodoを選ぶと、右側に「概要」と「実行」が表示されます。 <a href="assets/manual/1.0.0/quick-start-todo.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>できること</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>できること</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>ゲーム欄の＋</td><td>新しいゲームを追加します。</td></tr>
-            <tr><td>2</td><td>鉛筆／ごみ箱／全画面</td><td>選択中ゲームの編集、削除、ゲーム一覧の展開を行います。</td></tr>
-            <tr><td>3</td><td>Todo／チャート／ゲームDB</td><td>選択中ゲーム内の機能を切り替えます。</td></tr>
-            <tr><td>4</td><td>歯車</td><td>現在の機能の管理画面を開きます。</td></tr>
-            <tr><td>5</td><td>各一覧の＋</td><td>Todo、チャート、DB、レコードなどを追加します。</td></tr>
+            <tr><td>ゲーム追加（＋）</td><td>新しいゲームを追加します。</td></tr>
+            <tr><td>ゲームメニュー／ゲーム一覧を拡大</td><td>選択中ゲームの編集、削除、ゲーム一覧の展開を行います。</td></tr>
+            <tr><td>Todo／チャート／ゲームDB</td><td>選択中ゲーム内の機能を切り替えます。</td></tr>
+            <tr><td>歯車</td><td>現在の機能の管理画面を開きます。</td></tr>
+            <tr><td>各一覧の＋</td><td>Todo、チャート、DB、レコードなどを追加します。</td></tr>
           </tbody>
         </table>
         <h3>左サイドバー上部</h3>
@@ -84,129 +78,67 @@
         </table>
 
         <h3 id="sidebar-bottom">左下メニュー</h3>
-        <p>左下には、案内文書とアカウント、アプリ設定へ移動する4つのメニューがあります。番号は上から順です。</p>
-        <figure class="annotated-figure compact-figure">
-          <div class="focus-frame">
-            <img src="assets/manual/manual-sidebar-bottom.png" alt="左下メニューの4つのアイコン" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="35" y1="26.5" x2="18" y2="26.5" />
-              <line x1="35" y1="45" x2="18" y2="45" />
-              <line x1="35" y1="65" x2="18" y2="65" />
-              <line x1="35" y1="84" x2="18" y2="84" />
-            </svg>
-            <span class="callout-marker" style="left: 35%; top: 26.5%">1</span>
-            <span class="callout-marker" style="left: 35%; top: 45%">2</span>
-            <span class="callout-marker" style="left: 35%; top: 65%">3</span>
-            <span class="callout-marker" style="left: 35%; top: 84%">4</span>
-          </div>
-          <figcaption>引出線はアイコンの手前で止め、操作対象へ重ならないようにしています。<a href="assets/manual/manual-sidebar-bottom.png">画像を別画面で開く</a></figcaption>
-        </figure>
-        <table class="button-reference">
-          <thead><tr><th>番号</th><th>メニュー</th><th>押した後にできること</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>ユーザーマニュアル（本）</td><td>既定のWebブラウザーで、このユーザーマニュアルを開きます。操作中にアプリへ戻ってもマニュアルはブラウザー側に残ります。</td></tr>
-            <tr><td>2</td><td>公開文書（文書）</td><td>既定のWebブラウザーで公式案内ページを開きます。そこから<a href="privacy.html">プライバシーポリシー</a>、<a href="terms.html">利用規約</a>、<a href="licenses.html">第三者ライセンス</a>を確認できます。</td></tr>
-            <tr><td>3</td><td>ログイン／ユーザー情報（人）</td><td>未ログイン時はGoogleログインと利用状況、ログイン後は表示名・アイコンの変更、ログアウト、アカウント削除を行えます。詳しくは次項を参照してください。</td></tr>
-            <tr><td>4</td><td>設定（歯車）</td><td>外観、データ、Todo、ショートカット、連携、OBSの設定を開きます。各タブは<a href="#settings">「8. 設定・OBS・データ」</a>で説明します。</td></tr>
-          </tbody>
-        </table>
-
-        <h3 id="account-menu">ログイン／ユーザー情報メニュー</h3>
-        <p>ログインは任意です。ゲーム、Todo、チャート、ゲームDBなどのローカル機能は、未ログインのまま利用できます。</p>
-        <figure class="annotated-figure account-figure">
-          <div class="focus-frame">
-            <img src="assets/manual/manual-account-login.png" alt="未ログイン時のユーザー情報とログイン画面" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="7" y1="27" x2="10.5" y2="33" />
-              <line x1="7" y1="49" x2="10.5" y2="49" />
-              <line x1="93" y1="74" x2="90" y2="80" />
-            </svg>
-            <span class="callout-marker" style="left: 7%; top: 27%">1</span>
-            <span class="callout-marker" style="left: 7%; top: 49%">2</span>
-            <span class="callout-marker" style="left: 93%; top: 74%">3</span>
-          </div>
-          <figcaption>未ログイン時の画面。引出線は説明対象の外側で止まります。<a href="assets/manual/manual-account-login.png">画像を別画面で開く</a></figcaption>
-        </figure>
-        <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>ログイン状態</td><td>現在のログイン状態を表示します。未ログイン時は通常ユーザーとして利用中であることが表示されます。</td></tr>
-            <tr><td>2</td><td>アカウント全体／Y'sRouteアプリ</td><td>ログイン後、アカウント全体とY'sRoute内それぞれのレベル、総計測時間を確認できます。</td></tr>
-            <tr><td>3</td><td>Googleでログイン</td><td>既定のWebブラウザーでGoogleの本人確認を行います。認証完了後にY'sRouteへ戻ります。</td></tr>
-          </tbody>
-        </table>
-        <h4>ログイン後にできること</h4>
-        <ul>
-          <li><strong>プロフィール:</strong> Y'sRoute内で使う表示名とアカウントアイコンを変更できます。</li>
-          <li><strong>登録情報:</strong> Googleメールアドレス、ログイン方式、登録日を確認できます。GoogleメールアドレスはY'sRoute側では変更できません。</li>
-          <li><strong>ログアウト:</strong> クラウド連携を終了します。端末内のゲーム、Todo、チャート、ゲームDBは削除されません。</li>
-          <li><strong>アカウント削除:</strong> Googleで再認証し、確認文字列を入力してクラウド上のアカウントを削除します。削除しても端末内のローカルデータは残ります。</li>
-        </ul>
-        <div class="card warning"><p>アカウント削除は取り消せません。ローカルデータも削除したい場合は、必要なバックアップを確認したうえでアンインストール後に利用者データを手動削除してください。</p></div>
+        <p>左下のアイコンは上から順に、ミニオーバーレイ、不具合報告・要望、マニュアル、規約・ライセンス、設定です。ゲーム内のアカウント・キャラクターは「Todo 管理」で登録できます。</p>
       </section>
 
       <section id="todo">
         <h2>3. Todo画面</h2>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-todo">
-            <img src="assets/manual/manual-todo-checklist.png" alt="Todo画面の操作位置" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="25" y1="27" x2="25" y2="31" />
-              <line x1="52" y1="27" x2="52" y2="38.5" />
-              <line x1="84" y1="29" x2="90" y2="34" />
-              <line x1="72" y1="43" x2="69.5" y2="47.5" />
-              <line x1="87" y1="62" x2="93" y2="67.5" />
-            </svg>
-            <span class="callout-marker" style="left: 25%; top: 27%">1</span>
-            <span class="callout-marker" style="left: 52%; top: 27%">2</span>
-            <span class="callout-marker" style="left: 84%; top: 29%">3</span>
-            <span class="callout-marker" style="left: 72%; top: 43%">4</span>
-            <span class="callout-marker" style="left: 87%; top: 62%">5</span>
-          </div>
-          <figcaption>Todo画面全体。番号は下の表と対応します。<a href="assets/manual/manual-todo-checklist.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/todo-add.png"><img src="assets/manual/1.0.0/todo-add.png" alt="タイトルは必須です。優先度や親Todoは必要に応じて指定します。" loading="lazy" /></a>
+          <figcaption>タイトルは必須です。優先度や親Todoは必要に応じて指定します。 <a href="assets/manual/1.0.0/todo-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/todo-full.png"><img src="assets/manual/1.0.0/todo-full.png" alt="「チェックリスト」を開くと、Todoごとの進捗と項目を確認できます。" loading="lazy" /></a>
+          <figcaption>「チェックリスト」を開くと、Todoごとの進捗と項目を確認できます。 <a href="assets/manual/1.0.0/todo-full.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>キーワード</td><td>タイトルとメモで絞り込みます。</td></tr>
-            <tr><td>1</td><td>優先度</td><td>低・中・高、またはすべてを表示します。</td></tr>
-            <tr><td>1</td><td>自動順／手動順</td><td>状態・優先度による自動整列、またはドラッグ順を切り替えます。</td></tr>
-            <tr><td>2</td><td>Todo一覧の＋</td><td>タイトル、親Todo、状態、優先度、セクションを指定して追加します。</td></tr>
-            <tr><td>－</td><td>完了済みTodoを表示</td><td>完了済みの項目を展開します。</td></tr>
-            <tr><td>3</td><td>詳細の鉛筆／ごみ箱</td><td>選択中Todoを編集／削除します。</td></tr>
-            <tr><td>－</td><td>状態プルダウン</td><td>未着手、進行中、完了などへ変更します。</td></tr>
-            <tr><td>4</td><td>B／T／パレット／画像</td><td>メモの太字、文字サイズ、文字色、画像挿入を行います。</td></tr>
-            <tr><td>4</td><td>DBアイコン</td><td>ゲームDBレコードを参照チップとしてメモへ挿入します。</td></tr>
-            <tr><td>5</td><td>チェックリスト欄の＋</td><td>ゲームDBのチェックリストをTodoへ紐づけます。</td></tr>
+            <tr><td>キーワード</td><td>タイトルとメモで絞り込みます。</td></tr>
+            <tr><td>優先度</td><td>低・中・高、またはすべてを表示します。</td></tr>
+            <tr><td>自動順／手動順</td><td>状態・優先度による自動整列、またはドラッグ順を切り替えます。</td></tr>
+            <tr><td>Todo一覧の＋</td><td>タイトル、親Todo、状態、優先度、セクションを指定して追加します。メモは追加後にTodoを選び、「実行」タブで入力します。</td></tr>
+            <tr><td>完了済みTodoを表示</td><td>完了済みの項目を展開します。</td></tr>
+            <tr><td>詳細の鉛筆／ごみ箱</td><td>選択中Todoを編集／削除します。</td></tr>
+            <tr><td>状態プルダウン</td><td>未着手、進行中、完了などへ変更します。</td></tr>
+            <tr><td>B／T／パレット／画像</td><td>メモの太字、文字サイズ、文字色、画像挿入を行います。</td></tr>
+            <tr><td>DBアイコン</td><td>ゲームDBレコードを参照チップとしてメモへ挿入します。</td></tr>
+            <tr><td>チェックリスト欄の＋</td><td>ゲームDBのチェックリストをTodoへ紐づけます。</td></tr>
           </tbody>
         </table>
+        <h3 id="recurring">毎日・毎週のTodoを作る</h3>
+        <p>「周期・イベント」を選び、右端の＋から周期TODOを追加します。ゲーム内の管理対象は歯車の「Todo 管理」で登録できます。</p>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/recurring-add.png"><img src="assets/manual/1.0.0/recurring-add.png" alt="毎日、毎週、毎月などの周期とリセット時刻を決めます。" loading="lazy" /></a>
+          <figcaption>毎日、毎週、毎月などの周期とリセット時刻を決めます。 <a href="assets/manual/1.0.0/recurring-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/recurring.png"><img src="assets/manual/1.0.0/recurring.png" alt="「周期・イベント」では「対象ごと」と「TODOごと」で一覧を切り替えられます。" loading="lazy" /></a>
+          <figcaption>「周期・イベント」では「対象ごと」と「TODOごと」で一覧を切り替えられます。 <a href="assets/manual/1.0.0/recurring.png">画像を拡大</a></figcaption>
+        </figure>
       </section>
 
       <section id="chart">
         <h2>4. チャート画面</h2>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-chart">
-            <img src="assets/manual/quick-start-chart.png" alt="チャート実行画面の操作位置" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="82" y1="20" x2="89" y2="25" />
-              <line x1="40" y1="29" x2="34.5" y2="33.5" />
-              <line x1="32" y1="48" x2="26.5" y2="53" />
-              <line x1="27" y1="77" x2="20.5" y2="84" />
-            </svg>
-            <span class="callout-marker" style="left: 82%; top: 20%">1</span>
-            <span class="callout-marker" style="left: 40%; top: 29%">2</span>
-            <span class="callout-marker" style="left: 32%; top: 48%">3</span>
-            <span class="callout-marker" style="left: 27%; top: 77%">4</span>
-          </div>
-          <figcaption>チャート実行時の主要操作。<a href="assets/manual/quick-start-chart.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/chart-add.png"><img src="assets/manual/1.0.0/chart-add.png" alt="チャート名を入力して実行モードを選びます。" loading="lazy" /></a>
+          <figcaption>チャート名を入力して実行モードを選びます。 <a href="assets/manual/1.0.0/chart-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/chart-edit.png"><img src="assets/manual/1.0.0/chart-edit.png" alt="中央下の「＋ ステップ追加」で手順を作り、右の「基本情報」で名前と目安時間を入力します。" loading="lazy" /></a>
+          <figcaption>中央下の「＋ ステップ追加」で手順を作り、右の「基本情報」で名前と目安時間を入力します。 <a href="assets/manual/1.0.0/chart-edit.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/chart-record.png"><img src="assets/manual/1.0.0/chart-record.png" alt="左に進行状況、右に現在の手順、左下に次の手順が表示されます。" loading="lazy" /></a>
+          <figcaption>左に進行状況、右に現在の手順、左下に次の手順が表示されます。「直前の記録を戻す」は実行中・一時停止中のみ使えます。時計は巻き戻りません。完走・中止後は取り消せません。 <a href="assets/manual/1.0.0/chart-record.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号／ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>操作</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1 歯車／鉛筆</td><td>セクション・CSV・履歴管理、またはチャート編集を開きます。</td></tr>
-            <tr><td>2 チャート選択</td><td>実行・編集するチャートを切り替えます。＋で新規作成します。</td></tr>
-            <tr><td>3 比較対象</td><td>自己ベスト、前回、平均、目標、ベスト区間合計を切り替えます。</td></tr>
-            <tr><td>4 タイマー</td><td>一時停止／再開と中止を行います。</td></tr>
+            <tr><td>歯車／鉛筆</td><td>セクション・CSV・履歴管理、またはチャート編集を開きます。</td></tr>
+            <tr><td>チャート選択</td><td>実行・編集するチャートを切り替えます。＋で新規作成します。</td></tr>
+            <tr><td>比較対象</td><td>自己ベスト、前回、平均、目標、ベスト区間合計を切り替えます。</td></tr>
+            <tr><td>タイマー</td><td>一時停止／再開と中止を行います。</td></tr>
             <tr><td>記録</td><td>現在手順を完了として記録し、次の手順へ進みます。</td></tr>
             <tr><td>練習開始／終了ステップ</td><td>チャート全体ではなく指定区間だけを練習します。</td></tr>
             <tr><td>現在セクション／周辺ステップ</td><td>実行中に表示する手順範囲を切り替えます。</td></tr>
@@ -217,108 +149,82 @@
       <section id="database">
         <h2>5. ゲームDB画面</h2>
         <p>ゲームDBは、攻略情報、装備、収集物、ルート候補などを自由な項目で管理する機能です。左から「DB」「レコード一覧」「レコード編集」の3列で操作します。</p>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-database">
-            <img src="assets/manual/manual-game-database.png" alt="ゲームDB画面の操作位置" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="18" y1="24" x2="23.5" y2="29" />
-              <line x1="17" y1="41" x2="21.5" y2="44" />
-              <line x1="48" y1="24" x2="53" y2="29" />
-              <line x1="76" y1="24" x2="84" y2="29" />
-              <line x1="54" y1="57" x2="58.5" y2="62" />
-              <line x1="76" y1="48" x2="69" y2="53" />
-              <line x1="89" y1="14" x2="94.5" y2="19.5" />
-            </svg>
-            <span class="callout-marker" style="left: 18%; top: 24%">1</span>
-            <span class="callout-marker" style="left: 17%; top: 41%">2</span>
-            <span class="callout-marker" style="left: 48%; top: 24%">3</span>
-            <span class="callout-marker" style="left: 76%; top: 24%">4</span>
-            <span class="callout-marker" style="left: 54%; top: 57%">5</span>
-            <span class="callout-marker" style="left: 76%; top: 48%">6</span>
-            <span class="callout-marker" style="left: 89%; top: 14%">7</span>
-          </div>
-          <figcaption>画面全体を表示しています。<a href="assets/manual/manual-game-database.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/db-add.png"><img src="assets/manual/1.0.0/db-add.png" alt="DB名を入力し、必要ならレベル管理を有効にします。" loading="lazy" /></a>
+          <figcaption>DB名を入力し、必要ならレベル管理を有効にします。 <a href="assets/manual/1.0.0/db-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-game-database.png"><img src="assets/manual/1.0.0/manual-game-database.png" alt="左からDB、レコードの順に選び、右の「詳細メモ」で攻略情報を編集します。" loading="lazy" /></a>
+          <figcaption>左からDB、レコードの順に選び、右の「詳細メモ」で攻略情報を編集します。 <a href="assets/manual/1.0.0/manual-game-database.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>DB欄の＋</td><td>DB名、説明、アイコン、レベル設定を指定してDBを追加します。</td></tr>
-            <tr><td>2</td><td>DBメニュー</td><td>DB設定とチェックリスト管理を開きます。DB設定では項目の型、必須、コピー用、一覧表示を設定します。</td></tr>
-            <tr><td>3</td><td>レコード欄の＋</td><td>選択中DBへレコードを追加します。</td></tr>
-            <tr><td>4</td><td>お気に入り／ロック／複製／削除</td><td>選択中レコードの状態と複製・削除を操作します。</td></tr>
-            <tr><td>5</td><td>詳細ツールバー</td><td>太字、文字サイズ、文字色、画像、DB参照をレコード詳細へ挿入します。</td></tr>
-            <tr><td>6</td><td>レコードアイコン</td><td>クリップボード、画像ファイル、URLからレコードのアイコンを設定します。</td></tr>
-            <tr><td>7</td><td>ゲームDBを別ウィンドウで開く</td><td>選択中ゲームのゲームDBだけを独立したウィンドウで開きます。</td></tr>
-            <tr><td>歯車</td><td>管理・保守</td><td>CSV入出力、バックアップ、表示プリセットなどを管理します。</td></tr>
+            <tr><td>DB欄の＋</td><td>DB名、説明、アイコン、レベル設定を指定してDBを追加します。</td></tr>
+            <tr><td>DBメニュー</td><td>DB設定とチェックリスト管理を開きます。DB設定では項目の型、必須、コピー用、一覧表示を設定します。</td></tr>
+            <tr><td>レコード欄の＋</td><td>選択中DBへレコードを追加します。</td></tr>
+            <tr><td>お気に入り／ロック／複製／削除</td><td>選択中レコードの状態と複製・削除を操作します。</td></tr>
+            <tr><td>詳細ツールバー</td><td>太字、文字サイズ、文字色、画像、DB参照をレコード詳細へ挿入します。</td></tr>
+            <tr><td>レコードアイコン</td><td>クリップボード、画像ファイル、URLからレコードのアイコンを設定します。ゲームDBでレコードのアイコンを変更・解除しても、複製元や複製先のレコード、保存済みのバージョンが使っている画像は残ります。</td></tr>
+            <tr><td>ゲームDBを別ウィンドウで開く</td><td>選択中ゲームのゲームDBだけを独立したウィンドウで開きます。</td></tr>
+            <tr><td>管理・保守</td><td>CSV入出力、バックアップ、表示プリセットなどを管理します。</td></tr>
           </tbody>
         </table>
 
+        <h3 id="database-backup">ゲームDBを移すときの個別ZIPとレコードCSV</h3>
+        <p>更新・端末移行・取り込み前の保全には、「設定」→「データ」→「バックアップを保存」で全体バックアップを作成します。復元時にはゲーム、Todo、チャート、ゲームDBなどの現在のデータが置き換わります。<a href="#settings-data">全体バックアップの手順</a>を先にご確認ください。</p>
+        <p><strong>ゲームDBを1つ移す場合</strong></p>
+        <ol>
+          <li>ゲームと対象のDBを選び、ゲームDB画面の右上の歯車「管理・保守」から「バックアップ出力」を押します。アプリ本体のフォルダーとデータ保存先の両方を避け、自分専用の場所に別名で保存してください。</li>
+          <li>復元先のゲームで「管理・保守」→「バックアップ復元」を開き、自分で作った個別ZIPを展開せずに選びます。新しいDBとして追加されます。</li>
+          <li>復元時に同名の画像・添付がある場合、既存のファイルは上書きしません。復元後は現在のレコードと保存済みのバージョンのアイコン、添付ファイル、DBのレベル設定、チェックリストの進捗と各項目の現在値・上限を確認してください。ここでのレベルはゲーム内の管理項目です。</li>
+        </ol>
+        <p>個別ZIPは出力時と復元時に画像や添付を検査します。必要なファイルが欠けていたり、添付のサイズや記録済みのハッシュが一致しなかったりすると処理を中止します。同名で出力した場合も、新しいZIPを作成・確認してから置き換えます。</p>
+        <p><strong>レコードを追加する場合</strong></p>
+        <p>「レコードCSV出力」と「レコードCSV取り込み」は、選択したDBのレコードを書き出したり、追加したりする操作です。同じCSVを繰り返し取り込むとレコードが重複します。</p>
+        <p>レコードCSVには、ファイルとして管理するアイコンの画像本体や添付ファイルは含まれません。CSVが参照する画像が取り込み先で見つからない場合は、すべての行の取り込みを中止します。アイコンを変更・解除した後や、別のPCに移すときは特にご注意ください。画像や添付も移す場合は個別ZIPを使ってください。エラーが表示されたら<a href="#backup-recovery">データを保全する手順</a>をご確認ください。</p>
+        <p>ゲームDBを画面で削除すると一覧から消えますが、データの一部や画像・添付は端末や全体バックアップに残ることがあります（論理削除）。すでに書き出したZIPやCSV、退避したフォルダーの内容も変わりません。端末内のデータをすべて削除する場合は、<a href="data-requests.html">データの削除手順</a>をご確認ください。ほかのゲームのデータも消えるため、個別のDBを整理する目的では行わないでください。</p>
+
         <h3 id="database-settings">DBアイコンとレベル設定</h3>
         <p>DB行のメニューから<code>DB設定</code>を開きます。アイコンやレベル設定を変更したら<code>保存</code>を押します。</p>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-database-settings">
-            <img src="assets/manual/manual-game-database-settings.png" alt="ゲームDB設定のアイコンとレベル設定" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="8" y1="42" x2="12.5" y2="47" />
-              <line x1="8" y1="56" x2="12.5" y2="58.5" />
-              <line x1="52" y1="57" x2="52" y2="61" />
-              <line x1="90" y1="69" x2="85" y2="73.5" />
-            </svg>
-            <span class="callout-marker" style="left: 8%; top: 42%">1</span>
-            <span class="callout-marker" style="left: 8%; top: 56%">2</span>
-            <span class="callout-marker" style="left: 52%; top: 57%">3</span>
-            <span class="callout-marker" style="left: 90%; top: 69%">4</span>
-          </div>
-          <figcaption>DB設定のアイコンとレベル管理。<a href="assets/manual/manual-game-database-settings.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-game-database-settings.png"><img src="assets/manual/1.0.0/manual-game-database-settings.png" alt="選択中のDBのアイコンやレベル上限を設定します。" loading="lazy" /></a>
+          <figcaption>選択中のDBのアイコンやレベル上限を設定します。 <a href="assets/manual/1.0.0/manual-game-database-settings.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>DBアイコン</td><td>左から、クリップボード貼り付け、画像ファイル選択、画像URL指定、解除を行います。画像は選択後に切り抜き位置を調整できます。</td></tr>
-            <tr><td>2</td><td>レベル管理を使う</td><td>DB内の各レコードへ現在レベルと上限レベルを持たせます。</td></tr>
-            <tr><td>3</td><td>上限設定</td><td><code>一括設定</code>は全レコードで同じ上限、<code>個別設定</code>はレコードごとに上限を設定します。一括設定時は一括上限レベルも指定します。</td></tr>
-            <tr><td>4</td><td>保存</td><td>DB名、説明、レベル設定などの変更を保存します。DBアイコンの変更は選択時点でも反映されます。</td></tr>
+            <tr><td>DBアイコン</td><td>左から、クリップボード貼り付け、画像ファイル選択、画像URL指定、解除を行います。画像は選択後に切り抜き位置を調整できます。</td></tr>
+            <tr><td>レベル管理を使う</td><td>DB内の各レコードへ現在レベルと上限レベルを持たせます。</td></tr>
+            <tr><td>上限設定</td><td><code>一括設定</code>は全レコードで同じ上限、<code>個別設定</code>はレコードごとに上限を設定します。一括設定時は一括上限レベルも指定します。</td></tr>
+            <tr><td>保存</td><td>DB名、説明、レベル設定などの変更を保存します。DBアイコンの変更は選択時点でも反映されます。</td></tr>
           </tbody>
         </table>
 
         <h3 id="database-checklist">チェックリストを作成・運用する</h3>
         <ol>
           <li>DBへチェック対象のレコードを作成します。</li>
-          <li>DB行の<code>DBメニュー</code>から<code>チェックリスト</code>を開きます。</li>
+          <li>DBを選んで上部の<code>チェックリスト</code>を開きます。</li>
           <li>名前と必要なレベル設定を指定し、<code>チェックリスト作成</code>を押します。</li>
           <li>作成後は左の一覧で対象を選び、右側で進捗、レベル、表示項目、各レコードの状態を更新します。</li>
         </ol>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-database-checklist">
-            <img src="assets/manual/manual-game-database-checklist.png" alt="ゲームDBチェックリストの作成とレベル設定" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="72" y1="12" x2="77" y2="17" />
-              <line x1="7" y1="25" x2="11" y2="27" />
-              <line x1="7" y1="45" x2="10" y2="47" />
-              <line x1="51" y1="38" x2="55" y2="42" />
-              <line x1="29" y1="61" x2="34" y2="61" />
-            </svg>
-            <span class="callout-marker" style="left: 72%; top: 12%">1</span>
-            <span class="callout-marker" style="left: 7%; top: 25%">2</span>
-            <span class="callout-marker" style="left: 7%; top: 45%">3</span>
-            <span class="callout-marker" style="left: 51%; top: 38%">4</span>
-            <span class="callout-marker" style="left: 29%; top: 61%">5</span>
-          </div>
-          <figcaption>チェックリストの作成と作成後の運用画面。<a href="assets/manual/manual-game-database-checklist.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-game-database-checklist.png"><img src="assets/manual/1.0.0/manual-game-database-checklist.png" alt="選んだDBの全レコードからチェックリストを作り、項目ごとに進捗を管理します。" loading="lazy" /></a>
+          <figcaption>選んだDBの全レコードからチェックリストを作り、項目ごとに進捗を管理します。 <a href="assets/manual/1.0.0/manual-game-database-checklist.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>チェックリスト作成</td><td>選択中DBの全レコードを項目にしたチェックリストを作成します。</td></tr>
-            <tr><td>2</td><td>作成時のレベル設定</td><td>レベル管理を有効にすると、チェックだけでなく各項目のレベル進捗も管理できます。</td></tr>
-            <tr><td>3</td><td>チェックリスト一覧</td><td>作成済みチェックリストと、完了数・進捗率を表示します。</td></tr>
-            <tr><td>4</td><td>別ウィンドウ／DB反映／削除</td><td>選択中チェックリストの別ウィンドウ表示、DBレコードの再反映、削除を行います。</td></tr>
-            <tr><td>5</td><td>作成後のレベル設定</td><td>設定を変更して<code>レベル設定を反映</code>を押します。個別設定では各項目の上限を個別に変更できます。</td></tr>
+            <tr><td>チェックリスト作成</td><td>選択中DBの全レコードを項目にしたチェックリストを作成します。</td></tr>
+            <tr><td>作成時のレベル設定</td><td>レベル管理を有効にすると、チェックだけでなく各項目のレベル進捗も管理できます。</td></tr>
+            <tr><td>チェックリスト一覧</td><td>作成済みチェックリストと、完了数・進捗率を表示します。</td></tr>
+            <tr><td>別ウィンドウ／DB反映／削除</td><td>選択中チェックリストの別ウィンドウ表示、DBレコードの再反映、削除を行います。</td></tr>
+            <tr><td>作成後のレベル設定</td><td>設定を変更して<code>レベル設定を反映</code>を押します。個別設定では各項目の上限を個別に変更できます。</td></tr>
           </tbody>
         </table>
 
         <h3 id="database-window">ゲームDBを別ウィンドウで開く</h3>
-        <p>ゲームDBタブ右端の外向き矢印（上の画面の7）を押すと、選択中ゲームのDBを独立したウィンドウで開きます。メイン画面でTodoやチャートを表示しながら、ゲームDBを横に並べて参照・編集できます。別ウィンドウを閉じてもDBやレコードは削除されません。</p>
+        <p>ゲームDBタブ右端の外向き矢印を押すと、選択中ゲームのDBを独立したウィンドウで開きます。メイン画面でTodoやチャートを表示しながら、ゲームDBを横に並べて参照・編集できます。別ウィンドウを閉じてもDBやレコードは削除されません。</p>
         <h3>レコード下部の補助情報</h3>
         <ul>
           <li><strong>添付:</strong> レコードにファイルを保存します。</li>
@@ -333,24 +239,18 @@
         <h3>方法A: DBチェックリストをTodoへ紐づける</h3>
         <ol>
           <li><code>ゲームDB</code>でDBとレコードを作成します。</li>
-          <li>DB行のメニューから<code>チェックリスト</code>を開き、名前を入力して<code>チェックリスト作成</code>を押します。</li>
-          <li><code>Todo</code>で紐づけ先Todoを選び、詳細下部の<code>チェックリスト</code>欄にある＋を押します。</li>
+          <li>DBを選んで上部の<code>チェックリスト</code>を開き、名前を入力して<code>チェックリスト作成</code>を押します。</li>
+          <li><code>Todo</code>で紐づけ先Todoを選び、右側の横三点メニューから<code>チェックリスト</code>を開き、専用タブの＋を押します。</li>
           <li><code>既存を紐づけ</code>でチェックリストを選び、<code>紐づけ</code>を押します。</li>
           <li>必要なら一覧を展開し、<code>サブTodo作成</code>で未チェック項目または全レコードをサブTodoにします。</li>
         </ol>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-checklist">
-            <img src="assets/manual/manual-todo-checklist.png" alt="TodoとゲームDBチェックリストの紐づけ位置" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="87" y1="62" x2="93" y2="67.5" />
-              <line x1="48" y1="74" x2="52.5" y2="76.5" />
-              <line x1="83" y1="94" x2="91.5" y2="90.5" />
-            </svg>
-            <span class="callout-marker" style="left: 87%; top: 62%">1</span>
-            <span class="callout-marker" style="left: 48%; top: 74%">2</span>
-            <span class="callout-marker" style="left: 83%; top: 94%">3</span>
-          </div>
-          <figcaption>1: 追加、2: 紐づけ済みチェックリスト、3: 解除。<a href="assets/manual/manual-todo-checklist.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/todo-link.png"><img src="assets/manual/1.0.0/todo-link.png" alt="「既存を紐づけ」で同じゲームのリストを選びます。下の欄から新しく作ることもできます。" loading="lazy" /></a>
+          <figcaption>「既存を紐づけ」で同じゲームのリストを選びます。下の欄から新しく作ることもできます。 <a href="assets/manual/1.0.0/todo-link.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-todo-checklist.png"><img src="assets/manual/1.0.0/manual-todo-checklist.png" alt="リスト名を押すと項目が開きます。紐づけの解除とチェックリスト本体の削除は別の操作です。" loading="lazy" /></a>
+          <figcaption>リスト名を押すと項目が開きます。紐づけの解除とチェックリスト本体の削除は別の操作です。 <a href="assets/manual/1.0.0/manual-todo-checklist.png">画像を拡大</a></figcaption>
         </figure>
         <div class="card warning"><p><strong>解除</strong>はTodoとの関連だけを外します。元DB、チェックリスト、レコードは削除しません。</p></div>
 
@@ -367,22 +267,10 @@
 
       <section id="shortcut">
         <h2>7. ショートカット</h2>
-        <p>ショートカットはグローバルです。Y'sRouteが手前にないときも、チャート実行中に操作できます。</p>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-shortcuts">
-            <img src="assets/manual/manual-shortcuts.png" alt="ショートカット設定画面" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="38" y1="18" x2="36.5" y2="22.5" />
-              <line x1="66" y1="28" x2="61.5" y2="35.5" />
-              <line x1="88" y1="28" x2="85" y2="35.5" />
-              <line x1="88" y1="63" x2="85.5" y2="58.5" />
-            </svg>
-            <span class="callout-marker" style="left: 38%; top: 18%">1</span>
-            <span class="callout-marker" style="left: 66%; top: 28%">2</span>
-            <span class="callout-marker" style="left: 88%; top: 28%">3</span>
-            <span class="callout-marker" style="left: 88%; top: 63%">4</span>
-          </div>
-          <figcaption>設定 → ショートカット。<a href="assets/manual/manual-shortcuts.png">画像を別画面で開く</a></figcaption>
+        <p>ショートカットはグローバルです。表はチャート実行時の操作例です。Y'sRouteが手前にないときも、チャート実行中に操作できます。</p>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-shortcuts.png"><img src="assets/manual/1.0.0/manual-shortcuts.png" alt="操作ごとにキーと有効状態を指定します。ゲーム側と重なるキーは変更してください。" loading="lazy" /></a>
+          <figcaption>操作ごとにキーと有効状態を指定します。ゲーム側と重なるキーは変更してください。 <a href="assets/manual/1.0.0/manual-shortcuts.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
           <thead><tr><th>操作</th><th>既定キー</th><th>動作</th></tr></thead>
@@ -408,120 +296,100 @@
             <tr><td><a href="#settings-appearance">外観</a></td><td>アプリ全体のテーマを変更します。</td></tr>
             <tr><td><a href="#settings-data">データ</a></td><td>バックアップ保存と復元を行います。</td></tr>
             <tr><td><a href="#settings-todo">Todo</a></td><td>チェックリスト完了時の自動完了と、レベル進捗表示を変更します。</td></tr>
-            <tr><td><a href="#settings-shortcut">ショートカット</a></td><td>チャート実行用のグローバルキーを変更します。</td></tr>
+            <tr><td><a href="#settings-shortcut">ショートカット</a></td><td>Todo・チャートなどのグローバルキーを変更します。</td></tr>
             <tr><td><a href="#settings-integration">連携</a></td><td>外部制御APIと、OBS Studioへ登録するTodo／Chart URLを確認します。</td></tr>
+            <tr><td><a href="#settings-overlay">オーバーレイ</a></td><td>ゲーム上に重ねる表示を調整します。</td></tr>
             <tr><td><a href="#settings-obs">OBS</a></td><td>Todo／Chartの表示内容、レイアウト、テーマ、プレビューを設定します。</td></tr>
           </tbody>
         </table>
 
         <h3 id="settings-appearance">外観タブ</h3>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-settings-appearance">
-            <img src="assets/manual/manual-settings-appearance.png" alt="設定の外観タブ" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="9" y1="18" x2="14" y2="22" />
-              <line x1="91" y1="27" x2="87" y2="31" />
-            </svg>
-            <span class="callout-marker" style="left: 9%; top: 18%">1</span>
-            <span class="callout-marker" style="left: 91%; top: 27%">2</span>
-          </div>
-          <figcaption>設定 → 外観。<a href="assets/manual/manual-settings-appearance.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-settings-appearance.png"><img src="assets/manual/1.0.0/manual-settings-appearance.png" alt="左下の歯車から「設定」を開き、「外観」でテーマを選びます。" loading="lazy" /></a>
+          <figcaption>左下の歯車から「設定」を開き、「外観」でテーマを選びます。 <a href="assets/manual/1.0.0/manual-settings-appearance.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・項目</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・項目</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>設定タブ</td><td>外観、データ、Todo、ショートカット、連携、OBSを切り替えます。</td></tr>
-            <tr><td>2</td><td>テーマ</td><td><code>Light</code>、<code>Dark</code>、OS設定に従う<code>System</code>、<code>Y's</code>からアプリ全体の配色を選びます。選択するとすぐに反映されます。</td></tr>
+            <tr><td>設定タブ</td><td>外観、データ、Todo、ショートカット、連携、オーバーレイ、OBSを切り替えます。</td></tr>
+            <tr><td>テーマ</td><td><code>Light</code>、<code>Dark</code>、OS設定に従う<code>System</code>、<code>Y's</code>からアプリ全体の配色を選びます。選択するとすぐに反映されます。</td></tr>
           </tbody>
         </table>
 
-        <h3 id="settings-data">データ: バックアップと復元</h3>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-settings-data">
-            <img src="assets/manual/manual-settings-data.png" alt="設定のデータタブと復元確認" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="30" y1="17" x2="24.5" y2="22.5" />
-              <line x1="8" y1="43" x2="14" y2="44" />
-              <line x1="43" y1="43" x2="38.5" y2="44" />
-              <line x1="8" y1="65" x2="15" y2="61.5" />
-            </svg>
-            <span class="callout-marker" style="left: 30%; top: 17%">1</span>
-            <span class="callout-marker" style="left: 8%; top: 43%">2</span>
-            <span class="callout-marker" style="left: 43%; top: 43%">3</span>
-            <span class="callout-marker" style="left: 8%; top: 65%">4</span>
-          </div>
-          <figcaption>設定 → データ。<a href="assets/manual/manual-settings-data.png">画像を別画面で開く</a></figcaption>
+        <h3 id="settings-data">データタブで全体バックアップを保存・復元する</h3>
+        <p>端末の移行や更新には <code>.ysroute-backup</code> を使用します。ゲームDBの<a href="#database-backup">個別ZIPやレコードCSV</a>は、ゲームDBの「管理・保守」から取り込みます。</p>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/settings-backup.png"><img src="assets/manual/1.0.0/settings-backup.png" alt="更新前は「データ」で「バックアップを保存」を押します。" loading="lazy" /></a>
+          <figcaption>更新前は「データ」で「バックアップを保存」を押します。 <a href="assets/manual/1.0.0/settings-backup.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-settings-data.png"><img src="assets/manual/1.0.0/manual-settings-data.png" alt="復元すると現在のデータが置き換わります。復元を取りやめる場合は「戻る」を押します。" loading="lazy" /></a>
+          <figcaption>復元すると現在のデータが置き換わります。復元を取りやめる場合は「戻る」を押します。 <a href="assets/manual/1.0.0/manual-settings-data.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>データタブ</td><td>ローカルデータのバックアップと復元を開きます。</td></tr>
-            <tr><td>2</td><td>バックアップを保存</td><td>ゲーム、Todo、チャート、ゲームDB、画像・添付資産を<code>.ysroute-backup</code>へ保存します。</td></tr>
-            <tr><td>3</td><td>バックアップから復元</td><td>復元内容と再起動に関する確認欄を表示します。</td></tr>
-            <tr><td>4</td><td>ファイルを選んで復元</td><td>バックアップを検証し、現在のローカルデータを置き換えます。</td></tr>
+            <tr><td>データタブ</td><td>ローカルデータのバックアップと復元を開きます。</td></tr>
+            <tr><td>バックアップを保存</td><td>ゲーム、Todo、チャート、ゲームDB、画像・添付資産を<code>.ysroute-backup</code>へ保存します。</td></tr>
+            <tr><td>バックアップから復元</td><td>復元内容と再起動に関する確認欄を表示します。</td></tr>
+            <tr><td>ファイルを選んで復元</td><td>バックアップを検証し、再起動時に現在のローカルデータを置き換えます。</td></tr>
           </tbody>
         </table>
-        <p>ログイン情報、外部制御トークン、クラウド上のアカウント・XP・進捗は含まれません。復元前データは自動退避され、復元成功後にアプリが再起動します。</p>
+        <p>全体バックアップとゲームDBの個別ZIPは、アプリのインストール先とデータ保存先（<code>%LOCALAPPDATA%\Y-sRoute</code>）のどちらにも保存できません。サブフォルダーも対象です。両方の外にある自分専用の場所を選び、日付などを付けて別名で保存してください。</p>
+        <p>新しく作る全体バックアップには、DBが参照する画像・添付と必要なサムネイルを収録します。管理フォルダーに置かれた無関係なファイルや未使用のサムネイルは含めません。以前に作成したバックアップの内容は変わりません。</p>
+        <p>旧版で作ったバックアップやDBのコピーを <code>images</code> や <code>game-database-assets</code> などに置かないでください。以前の全体バックアップに、そこに置いたファイルが含まれている場合があります。元の画像や添付は手動で移動・削除しないでください。</p>
+        <p>ログイン状態、外部制御トークン、クラウド上のデータ、端末の経験値台帳とその一時記録は復元対象外です。以前に作成したバックアップには、表示名や外部制御の操作トークンが残っている可能性があります。バックアップはご自身だけがアクセスできる場所に保管し、サポートを含め第三者に渡さないでください。</p>
+        <p>復元すると現在のデータが置き換わります。復元先のデータを別の名前で保存し、空き容量を確認してください。ご自身で作成したバックアップを選び、再起動後にゲーム画像や添付ファイルも開けることを確認します。</p>
+        <h3 id="backup-recovery">取り込み・保存・復元でエラーが出たとき</h3>
+        <p>まず、空き容量と保存先を確認します。個別ZIPの復元やレコードCSVの取り込みでエラーが出たときは、取り込みを繰り返す前にDBやレコードの件数を確認します。正常なファイルは上書きしないでください。</p>
+        <ul>
+          <li>古いZIPで画像・添付が欠けている場合は、元の環境のデータを保全し、1.0.0 でアイコンや添付を開けることを確認してから個別ZIPを別名で作り直します。元のファイルや正常なバックアップが残っていない場合、欠けた画像や添付を復元できないことがあります。</li>
+          <li>取り込み後に画像が開けない、または全体バックアップも作れない場合は、編集を止めてY'sRouteを終了します。<code>%LOCALAPPDATA%\Y-sRoute</code> フォルダー全体をアプリ本体とデータの両方のフォルダーの外にコピーし、既存のバックアップも保管してください。画面でDBを削除しても直らないことがあります。画像やサムネイルを手動で削除しないでください。</li>
+          <li>取り込み前の正常な全体バックアップに戻すと、それ以降の作業内容も置き換わります。必要な作業分を保全できてから「設定」→「データ」→「バックアップから復元」を使い、復元後に画像・添付を開き、別名で全体バックアップを作成できるか確認します。</li>
+        </ul>
+        <p>復元に失敗した場合は <code>%LOCALAPPDATA%\Y-sRoute\backups</code> の退避データも残してください。起動や退避ができない場合、または復元してよいか迷う場合は、削除・再インストール・上書きをせず、<a href="support.html">サポート</a>へバージョン、操作と表示されたメッセージをお知らせください。DBやバックアップは送らないでください。</p>
 
         <h3 id="settings-todo">Todoタブ</h3>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-settings-todo">
-            <img src="assets/manual/manual-settings-todo.png" alt="設定のTodoタブ" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="33" y1="17" x2="29" y2="21" />
-              <line x1="8" y1="33" x2="13" y2="36" />
-              <line x1="8" y1="48" x2="13" y2="42.5" />
-            </svg>
-            <span class="callout-marker" style="left: 33%; top: 17%">1</span>
-            <span class="callout-marker" style="left: 8%; top: 33%">2</span>
-            <span class="callout-marker" style="left: 8%; top: 48%">3</span>
-          </div>
-          <figcaption>設定 → Todo。<a href="assets/manual/manual-settings-todo.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-settings-todo.png"><img src="assets/manual/1.0.0/manual-settings-todo.png" alt="チェックリスト全完了時の動作とレベル進捗の表示を決めます。" loading="lazy" /></a>
+          <figcaption>チェックリスト全完了時の動作とレベル進捗の表示を決めます。 <a href="assets/manual/1.0.0/manual-settings-todo.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>設定</th><th>説明</th></tr></thead>
+          <thead><tr><th>設定</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>Todoタブ</td><td>ゲームDBチェックリストとTodoの連動方法を設定します。</td></tr>
-            <tr><td>2</td><td>全完了時にTodoを自動完了</td><td>Todoへ紐づけたチェックリストの全項目が完了したとき、そのTodoも自動的に完了へ変更します。手動で状態を管理したい場合は無効にします。</td></tr>
-            <tr><td>3</td><td>レベル合計進捗を表示</td><td>レベル管理を有効にしたチェックリストについて、現在レベルの合計と上限レベルの合計をTodo一覧へ表示します。</td></tr>
+            <tr><td>Todoタブ</td><td>ゲームDBチェックリストとTodoの連動方法を設定します。</td></tr>
+            <tr><td>全完了時にTodoを自動完了</td><td>Todoへ紐づけたチェックリストの全項目が完了したとき、そのTodoも自動的に完了へ変更します。手動で状態を管理したい場合は無効にします。</td></tr>
+            <tr><td>レベル合計進捗を表示</td><td>レベル管理を有効にしたチェックリストについて、現在レベルの合計と上限レベルの合計をTodo一覧へ表示します。</td></tr>
           </tbody>
         </table>
         <p>チェックの変更はその場で保存されます。対象Todoにチェックリストが紐づいていない場合、この設定による表示・自動完了は発生しません。</p>
 
         <h3 id="settings-shortcut">ショートカットタブ</h3>
-        <p>チャート実行中の記録、一時停止・再開、中止に使うグローバルキーを変更します。各操作のキー入力、有効／無効、既定値への復元、保存方法は、画像付きの<a href="#shortcut">「7. ショートカット」</a>を参照してください。Y'sRouteが手前にないときも有効なため、他のアプリと重複しにくい組み合わせを設定してください。</p>
+        <p>Todoやチャートを操作するグローバルキーを変更します。各操作のキー入力、有効／無効、既定値への復元、保存方法は、画像付きの<a href="#shortcut">「7. ショートカット」</a>を参照してください。Y'sRouteが手前にないときも有効なため、他のアプリと重複しにくい組み合わせを設定してください。</p>
 
         <h3 id="settings-integration">連携タブ</h3>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-settings-integration">
-            <img src="assets/manual/manual-settings-integration.png" alt="設定の連携タブとOBS URL" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="47" y1="17" x2="43" y2="21" />
-              <line x1="8" y1="34" x2="13" y2="38" />
-              <line x1="8" y1="52" x2="13" y2="46" />
-              <line x1="8" y1="62" x2="13" y2="55" />
-              <line x1="50" y1="76" x2="45" y2="70" />
-            </svg>
-            <span class="callout-marker" style="left: 47%; top: 17%">1</span>
-            <span class="callout-marker" style="left: 8%; top: 34%">2</span>
-            <span class="callout-marker" style="left: 8%; top: 52%">3</span>
-            <span class="callout-marker" style="left: 8%; top: 62%">4</span>
-            <span class="callout-marker" style="left: 50%; top: 76%">5</span>
-          </div>
-          <figcaption>設定 → 連携。操作トークンは伏せて表示されます。<a href="assets/manual/manual-settings-integration.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-settings-integration.png"><img src="assets/manual/1.0.0/manual-settings-integration.png" alt="「連携」のOBS URLからTodo用またはChart用のURLを確認します。" loading="lazy" /></a>
+          <figcaption>「連携」のOBS URLからTodo用またはChart用のURLを確認します。 <a href="assets/manual/1.0.0/manual-settings-integration.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・項目</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・項目</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>連携タブ</td><td>外部制御APIの設定とOBS用URLを表示します。</td></tr>
-            <tr><td>2</td><td>有効／ポート／操作トークン</td><td>外部ツールからチャートを操作するローカルAPIの使用可否、待受ポート、認証用トークンを設定します。ポートは1024～65535です。</td></tr>
-            <tr><td>3</td><td>トークン生成／保存</td><td>推測されにくいトークンを生成し、外部制御API設定を保存します。トークンはパスワードと同様に扱い、公開・共有しないでください。</td></tr>
-            <tr><td>4</td><td>Server state／API URL</td><td>外部制御APIが動作中か停止中かと、接続先のローカルURLを確認します。</td></tr>
-            <tr><td>5</td><td>OBS URL</td><td>OBS Studioのブラウザソースへ登録するTodo URLとChart URLを確認します。ゲームまたはチャートを選択すると対象URLが表示されます。</td></tr>
+            <tr><td>連携タブ</td><td>外部制御APIの設定とOBS用URLを表示します。</td></tr>
+            <tr><td>有効／ポート／操作トークン</td><td>外部ツールからチャートを操作するローカルAPIの使用可否、待受ポート、認証用トークンを設定します。ポートは1024～65535です。</td></tr>
+            <tr><td>トークン生成／保存</td><td>推測されにくいトークンを生成し、外部制御API設定を保存します。トークンはパスワードと同様に扱い、公開・共有しないでください。</td></tr>
+            <tr><td>Server state／API URL</td><td>外部制御APIが動作中か停止中かと、接続先のローカルURLを確認します。</td></tr>
+            <tr><td>OBS URL</td><td>OBS Studioのブラウザソースへ登録するTodo URLとChart URLを確認します。ゲームまたはチャートを選択すると対象URLが表示されます。</td></tr>
           </tbody>
         </table>
         <div class="card warning"><p>外部制御APIは必要な場合だけ有効にしてください。操作トークンを画面共有、配信、ログなどへ映さないでください。</p></div>
 
+        <h3 id="settings-overlay">オーバーレイタブ</h3>
+        <p>手元で使うミニオーバーレイはここで調整します。配信に映すブラウザソースには「連携」のURLと「OBS」の表示設定を使います。</p>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/settings-overlay.png"><img src="assets/manual/1.0.0/settings-overlay.png" alt="ゲーム上に重ねる表示の位置や大きさを調整します。" loading="lazy" /></a>
+          <figcaption>ゲーム上に重ねる表示の位置や大きさを調整します。 <a href="assets/manual/1.0.0/settings-overlay.png">画像を拡大</a></figcaption>
+        </figure>
         <h3 id="settings-obs">OBSへ表示する</h3>
         <ol>
           <li><code>設定</code>→<code>連携</code>の<code>OBS URL</code>で、TodoまたはChartのURLをコピーします。</li>
@@ -532,60 +400,38 @@
         <p>OBSページはY'sRoute起動中だけ利用できるローカルURLです。既定ポートは39080です。</p>
 
         <h3 id="settings-todo-obs">Todo OBS設定</h3>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-settings-obs-todo">
-            <img src="assets/manual/manual-settings-obs-todo.png" alt="Todo OBS設定とプレビュー" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="50" y1="15" x2="45" y2="20" />
-              <line x1="88" y1="29" x2="85.5" y2="32" />
-              <line x1="10" y1="55" x2="14" y2="55" />
-              <line x1="84" y1="47" x2="78" y2="47" />
-            </svg>
-            <span class="callout-marker" style="left: 50%; top: 15%">1</span>
-            <span class="callout-marker" style="left: 88%; top: 29%">2</span>
-            <span class="callout-marker" style="left: 10%; top: 55%">3</span>
-            <span class="callout-marker" style="left: 84%; top: 47%">4</span>
-          </div>
-          <figcaption>設定 → OBS → Todo OBS設定。下へスクロールすると残りの表示設定があります。<a href="assets/manual/manual-settings-obs-todo.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-settings-obs-todo.png"><img src="assets/manual/1.0.0/manual-settings-obs-todo.png" alt="「OBS」でTodoの表示内容を選び、右側のプレビューで確認します。" loading="lazy" /></a>
+          <figcaption>「OBS」でTodoの表示内容を選び、右側のプレビューで確認します。 <a href="assets/manual/1.0.0/manual-settings-obs-todo.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>OBSタブ</td><td>Todo／Chartの表示設定とプレビューを開きます。</td></tr>
-            <tr><td>2</td><td>保存</td><td>選択中ゲームのTodo OBS設定を保存します。</td></tr>
-            <tr><td>3</td><td>表示設定</td><td>完了済みTodo、背景透過、アイコン、タイトル、履歴、チェックリスト進捗などの表示を切り替えます。</td></tr>
-            <tr><td>4</td><td>Todo OBSプレビュー</td><td>OBS Studioへ反映される見た目を保存前に確認します。</td></tr>
+            <tr><td>OBSタブ</td><td>Todo／Chartの表示設定とプレビューを開きます。</td></tr>
+            <tr><td>表示設定を保存</td><td>選択中ゲームのTodo OBS設定を保存します。</td></tr>
+            <tr><td>表示設定</td><td>完了済みTodo、背景透過、アイコン、タイトル、履歴、チェックリスト進捗などの表示を切り替えます。</td></tr>
+            <tr><td>Todo OBSプレビュー</td><td>OBS Studioへ反映される見た目を保存前に確認します。</td></tr>
           </tbody>
         </table>
         <p>さらに、完了時のスライド方向、長いタイトルの表示方法、フォント／余白プリセット、フォント倍率、テーマを設定できます。</p>
 
         <h3 id="settings-chart-obs">Chart OBS設定</h3>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-settings-obs-chart">
-            <img src="assets/manual/manual-settings-obs-chart.png" alt="Chart OBS設定とプレビュー" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="52" y1="25" x2="47" y2="29" />
-              <line x1="10" y1="45" x2="14" y2="45" />
-              <line x1="52" y1="68" x2="47" y2="70" />
-              <line x1="84" y1="32" x2="78" y2="32" />
-              <line x1="90" y1="13" x2="85.5" y2="15" />
-            </svg>
-            <span class="callout-marker" style="left: 52%; top: 25%">1</span>
-            <span class="callout-marker" style="left: 10%; top: 45%">2</span>
-            <span class="callout-marker" style="left: 52%; top: 68%">3</span>
-            <span class="callout-marker" style="left: 84%; top: 32%">4</span>
-            <span class="callout-marker" style="left: 90%; top: 13%">5</span>
-          </div>
-          <figcaption>設定 → OBS → Chart OBS設定。<a href="assets/manual/manual-settings-obs-chart.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/manual-settings-obs-chart.png"><img src="assets/manual/1.0.0/manual-settings-obs-chart.png" alt="同じタブを下へスクロールしてチャートの表示を設定します。" loading="lazy" /></a>
+          <figcaption>同じタブを下へスクロールしてチャートの表示を設定します。 <a href="assets/manual/1.0.0/manual-settings-obs-chart.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/obs-preview.png"><img src="assets/manual/1.0.0/obs-preview.png" alt="チャートのプレビューでは、手順、進捗バー、タイマーの見え方を確認できます。" loading="lazy" /></a>
+          <figcaption>チャートのプレビューでは、手順、進捗バー、タイマーの見え方を確認できます。 <a href="assets/manual/1.0.0/obs-preview.png">画像を拡大</a></figcaption>
         </figure>
         <table class="button-reference">
-          <thead><tr><th>番号</th><th>場所・ボタン</th><th>説明</th></tr></thead>
+          <thead><tr><th>場所・ボタン</th><th>説明</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>表示モード／プレビューサンプル</td><td>OBSの表示形式と、実行中・完了時などの確認状態を選びます。</td></tr>
-            <tr><td>2</td><td>基本表示設定</td><td>タイマー、完了済み手順、背景透過、ゲームアイコン・タイトルを切り替えます。</td></tr>
-            <tr><td>3</td><td>OBS部品</td><td>ゲーム見出し、チャートタイトル、進捗バー、一覧、タイマーなどの表示・順序・大きさを設定します。</td></tr>
-            <tr><td>4</td><td>Chart OBSプレビュー</td><td>選択した部品構成とテーマの見た目を確認します。</td></tr>
-            <tr><td>5</td><td>保存</td><td>選択中チャートのChart OBS設定を保存します。</td></tr>
+            <tr><td>表示モード／プレビューサンプル</td><td>OBSの表示形式と、実行中・完了時などの確認状態を選びます。</td></tr>
+            <tr><td>基本表示設定</td><td>タイマー、完了済み手順、背景透過、ゲームアイコン・タイトルを切り替えます。</td></tr>
+            <tr><td>OBS部品</td><td>ゲーム見出し、チャートタイトル、進捗バー、一覧、タイマーなどの表示・順序・大きさを設定します。</td></tr>
+            <tr><td>Chart OBSプレビュー</td><td>選択した部品構成とテーマの見た目を確認します。</td></tr>
+            <tr><td>表示設定を保存</td><td>選択中チャートのChart OBS設定を保存します。</td></tr>
           </tbody>
         </table>
       </section>
@@ -593,15 +439,35 @@
       <section id="update">
         <h2>9. 更新・アンインストール</h2>
         <h3>更新</h3>
+        <p>1.0.0 の実際の上書きインストールは未検証です。旧版が破損している場合やインストール先とデータ保存先が重なる場合は、更新・削除を中断し、<a href="#install-recovery">データの退避と問い合わせの手順</a>をご確認ください。<a href="known-issues.html">動作確認範囲</a>と<a href="data-requests.html">旧アカウントの扱い</a>を先にご確認ください。</p>
         <ol>
-          <li>バックアップを保存してY'sRouteを終了します。</li>
+          <li>「設定」→「データ」→「バックアップを保存」でアプリ本体とデータの両方のフォルダーの外に別名で保存し、Y'sRoute を終了します。</li>
           <li>公式案内で新しい版、既知の問題、SHA-256を確認します。</li>
           <li>新しいインストーラーを上書きインストールし、主要データを確認します。</li>
         </ol>
+        <p>更新に失敗した場合は旧版で更新済みのデータベースを開かず、更新前のバックアップを保持して<a href="support.html">お問い合わせ</a>ください。復元は対応する版の「設定」→「データ」から行います。現在のデータは置き換わります。</p>
+        <h3 id="install-recovery">更新やアンインストールが止まったとき</h3>
+        <p>1.0.0 のインストーラーは、アプリ本体のフォルダーやその配下に <code>.ysroute-backup</code> があると、更新やアンインストールを停止します。<strong>旧版を直接アンインストールすると、この保護は働きません。</strong>手動でコピーしたDBや個別ZIPも、更新・削除の前に自分で退避してください。</p>
+        <p><strong>バックアップの置き場所だけが原因の場合</strong></p>
+        <p>アプリ本体とデータの保存先が分かれていることを確認し、Y'sRouteを終了します。本体フォルダー内の <code>.ysroute-backup</code> を本体とデータの両方の外にある自分専用の場所へ移し、移動先にファイルが揃ったことを確認してからやり直します。</p>
+        <p><strong>旧版の破損、保存先の重複、原因が分からない場合</strong></p>
+        <p>更新・再インストール・アンインストールを中断してください。旧版の実行ファイルが見当たらない場合や、本体とデータのフォルダーが同じ、または一方が他方の中にある場合も同様です。</p>
+        <ol>
+          <li>Y'sRouteを終了し、<code>%LOCALAPPDATA%\Y-sRoute</code> フォルダー全体を、本体とデータの両方の外にある自分専用の場所へコピーします。別の場所に保存したバックアップも保管してください。</li>
+          <li>元のフォルダーを削除・上書きせず、<a href="support.html">サポート</a>へ使用していたバージョンと表示されたメッセージをお知らせください。コピーできない場合もそのままご相談ください。DBやバックアップは送らないでください。</li>
+        </ol>
+        <h3 id="stream-deck">Stream Deck の導入（任意）</h3>
+        <p>Stream Deck ソフトウェア 7.1 以降を使う方向けです。1.0.0 は実機での動作を確認していません。</p>
+        <ol>
+          <li><a href="index.html#download">追加 ZIP</a> の SHA-256 を確認して展開します。BOOTH 版に含まれる同名の ZIP も使えます。</li>
+          <li>通知領域から Stream Deck を終了し、展開先の <code>RTStreamDeckManual.md</code> に従ってプリセットを導入します。</li>
+          <li>Stream Deck を起動し、アクション一覧の「Y'sRoute」からボタンを配置します。</li>
+        </ol>
         <h3>アンインストール</h3>
-        <p>Windowsの<code>設定</code>→<code>アプリ</code>→<code>インストールされているアプリ</code>から削除します。利用者データは<code>%LOCALAPPDATA%\Y-sRoute</code>に残るため、完全削除時だけバックアップ不要を確認して手動削除します。</p>
+        <p>通常のインストールでは、アンインストール後も利用者データは <code>%LOCALAPPDATA%\Y-sRoute</code> に残ります。旧版が破損している場合やインストール先とデータ保存先が重なる場合は、更新・削除を中断し、<a href="#install-recovery">データの退避と問い合わせの手順</a>をご確認ください。</p>
+        <p>必要なデータをアプリ本体とデータの両方のフォルダーの外に保存し、Y'sRouteを終了してから、Windowsの<code>設定</code>→<code>アプリ</code>→<code>インストールされているアプリ</code>で削除します。端末内のデータも削除する場合は<a href="data-requests.html">データの削除手順</a>をご確認ください。</p>
       </section>
     </main>
-    <footer>公開主体: Y's<br />最終更新: 2026-07-23</footer>
+    <footer>公開主体: Y's<br />最終更新: 2026-12-23</footer>
   </body>
 </html>

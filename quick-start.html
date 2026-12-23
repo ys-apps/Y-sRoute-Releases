@@ -20,61 +20,48 @@
       <section class="card success">
         <p>
           この手順だけで「インストール → 初回起動 → ゲーム作成 → Todo作成 →
-          チャート実行」まで進められます。ログインは任意です。
+          チャート実行」まで進められます。1.0.0 ではログイン操作はありません。
         </p>
       </section>
       <section>
         <h2>1. インストールして起動する</h2>
+        <p>1.0.0 の実導入は未検証です。<a href="known-issues.html">動作確認範囲</a>を確認し、旧版からの更新は先にアプリ本体とデータの両方のフォルダーの外に<a href="manual.html#update">全体バックアップを保存</a>してください。旧版が破損している場合やインストール先とデータ保存先が重なる場合は、更新・削除を中断し、<a href="manual.html#install-recovery">データの退避と問い合わせの手順</a>をご確認ください。</p>
         <ol>
           <li>
-            公式案内ページの配布欄から、GitHub版の
-            <code>Y-sRoute-Setup-{version}-x64.exe</code> またはBOOTH版の
-            <code>Y-sRoute-Setup-{version}-x64.zip</code>
-            をダウンロードします。BOOTH版はZIPを展開します。
+            <a href="index.html#download">公式案内ページの配布欄</a>から、GitHub版の
+            <code>Y-sRoute-Setup-1.0.0-x64.exe</code> またはBOOTH版の
+            <code>Y-sRoute-Setup-1.0.0-x64.zip</code>
+            をダウンロードします。
           </li>
           <li>
-            PowerShellでダウンロードしたファイルに応じて
+            保存先で PowerShell を開き、ダウンロードしたファイルに応じて
             <code
-              >Get-FileHash .\Y-sRoute-Setup-{version}-x64.exe -Algorithm
+              >Get-FileHash .\Y-sRoute-Setup-1.0.0-x64.exe -Algorithm
               SHA256</code
             >
             または
             <code
-              >Get-FileHash .\Y-sRoute-Setup-{version}-x64.zip -Algorithm
+              >Get-FileHash .\Y-sRoute-Setup-1.0.0-x64.zip -Algorithm
               SHA256</code
             >
-            を実行し、公開されているSHA-256と一致することを確認します。BOOTH版はZIPに加えて、展開したEXEのSHA-256も確認します。
+            を実行し、公開されているSHA-256と一致することを確認します。BOOTH 版は ZIP の値が一致してから展開し、中の EXE も<a href="index.html#security-heading">同じ方法で照合</a>します。
           </li>
           <li>
-            インストーラーを開き、画面に従って利用者単位でインストールします。
-          </li>
-          <li>
-            GitHub版・BOOTH版のEXEは署名なしです。SmartScreenが表示された場合は、配布元URLとSHA-256を確認できた場合だけ
-            <code>詳細情報</code>、<code>実行</code>の順に選択します。
+            1.0.0 は未署名です。Windows で「不明な発行元」や SmartScreen の警告が表示されたり、実行が制限されたりする場合があります。公式の配布元と SHA-256 を確認できないファイルは実行しないでください。 インストーラーを開き、画面に従って利用者単位でインストールします。インストール先は既定の場所をおすすめします。<code>%LOCALAPPDATA%</code> やデータ保存先の <code>%LOCALAPPDATA%\Y-sRoute</code> を指定しないでください。
           </li>
           <li>
             スタートメニューまたはデスクトップの
             <code>Y'sRoute</code> を起動します。
           </li>
         </ol>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-initial">
-            <img src="assets/manual/quick-start-main.png" alt="初回起動後の操作位置" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="88" y1="8" x2="93.5" y2="6.5" />
-              <line x1="5" y1="31" x2="9" y2="35.5" />
-            </svg>
-            <span class="callout-marker" style="left: 88%; top: 8%">1</span>
-            <span class="callout-marker" style="left: 5%; top: 31%">2</span>
-          </div>
-          <figcaption>1: ゲーム追加、2: ゲーム作成後に使う機能タブ。<a href="assets/manual/quick-start-main.png">画像を別画面で開く</a></figcaption>
-        </figure>
+        <figure class="rt-manual-shot"><a href="assets/manual/1.0.0/quick-start-main.png"><img src="assets/manual/1.0.0/quick-start-main.png" alt="1.0.0 のゲーム選択画面。左上のゲーム追加と左下の設定" style="max-width:100%;height:auto" /></a><figcaption>初回は「ゲーム追加」から始めます。左下の歯車で設定を開けます。</figcaption></figure>
+        <p>画面例は Windows 版 1.0.0 で撮影しました。画像を押すと拡大できます。</p>
       </section>
       <section>
         <h2>2. ゲームとTodoを作成する</h2>
         <ol>
           <li>
-            画面上部のゲーム欄にある <code>＋</code>（ゲームを追加）を押します。
+            ゲーム選択画面の「ゲーム追加」を押します。
           </li>
           <li>
             <code>ゲーム追加</code
@@ -85,23 +72,24 @@
             を追加）を押します。
           </li>
           <li>
-            タイトルを入力し、必要に応じて詳細、ステータス、優先度、セクションを設定して
+            タイトルを入力し、必要に応じて状態、優先度、セクションを設定して
             <code>追加</code>を押します。
           </li>
+          <li>
+            メモを残す場合は、追加したTodoを選び、<code>実行</code>タブで入力します。
+          </li>
         </ol>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-game-todo">
-            <img src="assets/manual/quick-start-todo.png" alt="ゲームとTodoを作成した画面" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="89" y1="3" x2="92" y2="6" />
-              <line x1="24" y1="13" x2="24" y2="18" />
-              <line x1="52" y1="27" x2="52" y2="38.5" />
-            </svg>
-            <span class="callout-marker" style="left: 89%; top: 3%">1</span>
-            <span class="callout-marker" style="left: 24%; top: 13%">2</span>
-            <span class="callout-marker" style="left: 52%; top: 27%">3</span>
-          </div>
-          <figcaption>1: ゲーム追加、2: Todoタブ、3: Todo追加。<a href="assets/manual/quick-start-todo.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/game-add.png"><img src="assets/manual/1.0.0/game-add.png" alt="ゲーム名とプラットフォームを入力して「追加」を押します。" loading="lazy" /></a>
+          <figcaption>ゲーム名とプラットフォームを入力して「追加」を押します。 <a href="assets/manual/1.0.0/game-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/todo-add.png"><img src="assets/manual/1.0.0/todo-add.png" alt="タイトルは必須です。優先度や親Todoは必要に応じて指定します。" loading="lazy" /></a>
+          <figcaption>タイトルは必須です。優先度や親Todoは必要に応じて指定します。 <a href="assets/manual/1.0.0/todo-add.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/quick-start-todo.png"><img src="assets/manual/1.0.0/quick-start-todo.png" alt="左の一覧でTodoを選ぶと、右側に「概要」と「実行」が表示されます。" loading="lazy" /></a>
+          <figcaption>左の一覧でTodoを選ぶと、右側に「概要」と「実行」が表示されます。 <a href="assets/manual/1.0.0/quick-start-todo.png">画像を拡大</a></figcaption>
         </figure>
       </section>
       <section>
@@ -118,31 +106,25 @@
           <li>
             <code>実行モード</code>を選び、<code>チャート開始</code>を押します。
           </li>
-          <li>各手順を記録して最後まで進めます。</li>
+          <li>右下の「現在のステップを記録」を押して次の手順へ進みます。</li>
         </ol>
-        <figure class="annotated-figure">
-          <div class="focus-frame focus-chart">
-            <img src="assets/manual/quick-start-chart.png" alt="チャート実行画面" />
-            <svg class="callout-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="40" y1="29" x2="34.5" y2="33.5" />
-              <line x1="32" y1="48" x2="26.5" y2="53" />
-              <line x1="27" y1="77" x2="20.5" y2="84" />
-            </svg>
-            <span class="callout-marker" style="left: 40%; top: 29%">1</span>
-            <span class="callout-marker" style="left: 32%; top: 48%">2</span>
-            <span class="callout-marker" style="left: 27%; top: 77%">3</span>
-          </div>
-          <figcaption>1: チャート選択、2: 実行内容、3: 一時停止／中止。<a href="assets/manual/quick-start-chart.png">画像を別画面で開く</a></figcaption>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/chart-edit.png"><img src="assets/manual/1.0.0/chart-edit.png" alt="中央下の「＋ ステップ追加」で手順を作り、右の「基本情報」で名前と目安時間を入力します。" loading="lazy" /></a>
+          <figcaption>中央下の「＋ ステップ追加」で手順を作り、右の「基本情報」で名前と目安時間を入力します。 <a href="assets/manual/1.0.0/chart-edit.png">画像を拡大</a></figcaption>
+        </figure>
+        <figure class="rt-manual-shot">
+          <a href="assets/manual/1.0.0/quick-start-chart.png"><img src="assets/manual/1.0.0/quick-start-chart.png" alt="「チャート開始」で計測を始めます。右下の「現在のステップを記録」で次に進みます。" loading="lazy" /></a>
+          <figcaption>「チャート開始」で計測を始めます。右下の「現在のステップを記録」で次に進みます。 <a href="assets/manual/1.0.0/quick-start-chart.png">画像を拡大</a></figcaption>
         </figure>
       </section>
       <section class="card">
         <h2>次に読む項目</h2>
         <p>
           <a href="manual.html">ユーザーマニュアル</a
-          >では、ログイン、ゲームDB、OBS、更新、アンインストール、バックアップと復元を説明しています。
+          >では、ゲームDB、OBS、更新、アンインストール、バックアップと復元を説明しています。
         </p>
       </section>
     </main>
-    <footer>公開主体: Y's<br />最終更新: 2026-08-07</footer>
+    <footer>公開主体: Y's<br />最終更新: 2026-12-23</footer>
   </body>
 </html>
